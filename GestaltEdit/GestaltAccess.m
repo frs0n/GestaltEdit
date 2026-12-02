@@ -68,6 +68,34 @@ static BOOL GestaltWriteAll(int fd, NSData *data)
     return YES;
 }
 
+static BOOL GestaltRestoreFile(NSString *path, NSData *data, int *failureErrno)
+{
+    int fd = open(path.fileSystemRepresentation, O_WRONLY | O_CLOEXEC | O_NOFOLLOW);
+    if (fd < 0) {
+        if (failureErrno) *failureErrno = errno;
+        return NO;
+    }
+
+    BOOL wrote = ftruncate(fd, 0) == 0 &&
+        lseek(fd, 0, SEEK_SET) == 0 &&
+        GestaltWriteAll(fd, data) &&
+        fsync(fd) == 0;
+    int savedErrno = wrote ? 0 : (errno ? errno : EIO);
+    close(fd);
+    if (!wrote) {
+        if (failureErrno) *failureErrno = savedErrno;
+        return NO;
+    }
+
+    NSData *verification = [NSData dataWithContentsOfFile:path];
+    if (![verification isEqualToData:data]) {
+        if (failureErrno) *failureErrno = errno ? errno : EIO;
+        return NO;
+    }
+    if (failureErrno) *failureErrno = 0;
+    return YES;
+}
+
 @interface GestaltAccess ()
 @property (nonatomic, assign) BOOL isConnected;
 @property (nonatomic, copy) NSString *plistPath;
@@ -248,23 +276,28 @@ static BOOL GestaltWriteAll(int fd, NSData *data)
         lseek(fd, 0, SEEK_SET) == 0 &&
         GestaltWriteAll(fd, data) &&
         fsync(fd) == 0;
-    int writeErrno = errno;
+    int writeErrno = wrote ? 0 : (errno ? errno : EIO);
 
     if (!wrote) {
-        ftruncate(fd, 0);
-        lseek(fd, 0, SEEK_SET);
-        GestaltWriteAll(fd, original);
-        fsync(fd);
         close(fd);
-        if (error) *error = GestaltError(10,
-            [NSString stringWithFormat:NSLocalizedString(@"Failed to write the plist (errno=%d).", nil), writeErrno]);
+        int restoreErrno = 0;
+        BOOL restored = GestaltRestoreFile(targetPath, original, &restoreErrno);
+        NSString *message = restored
+            ? [NSString stringWithFormat:NSLocalizedString(@"Failed to write the plist (errno=%d). The original plist was restored.", nil), writeErrno]
+            : [NSString stringWithFormat:NSLocalizedString(@"Failed to write the plist (errno=%d), and the original plist could not be verified after restoration (errno=%d).", nil), writeErrno, restoreErrno];
+        if (error) *error = GestaltError(restored ? 10 : 12, message);
         return NO;
     }
     close(fd);
 
     NSData *verification = [NSData dataWithContentsOfFile:targetPath];
     if (![verification isEqualToData:data]) {
-        if (error) *error = GestaltError(11, NSLocalizedString(@"Post-write verification failed.", nil));
+        int restoreErrno = 0;
+        BOOL restored = GestaltRestoreFile(targetPath, original, &restoreErrno);
+        NSString *message = restored
+            ? NSLocalizedString(@"Post-write verification failed. The original plist was restored.", nil)
+            : [NSString stringWithFormat:NSLocalizedString(@"Post-write verification failed and the original plist could not be verified after restoration (errno=%d).", nil), restoreErrno];
+        if (error) *error = GestaltError(restored ? 11 : 12, message);
         return NO;
     }
 

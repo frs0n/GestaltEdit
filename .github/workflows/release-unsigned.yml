@@ -4,16 +4,20 @@ on:
   push:
     tags:
       - "v*"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: unsigned-release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  release:
+  build:
     runs-on: xcode-27
     timeout-minutes: 30
 
@@ -33,14 +37,57 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO
 
-      - name: Package unsigned IPA
+      - name: Package iPhone-only and Watch IPAs
         run: |
-          mkdir -p "$RUNNER_TEMP/Payload"
-          cp -R \
-            "$RUNNER_TEMP/GestaltEdit.xcarchive/Products/Applications/GestaltEdit.app" \
-            "$RUNNER_TEMP/Payload/"
-          cd "$RUNNER_TEMP"
-          zip -qry "GestaltEdit-${GITHUB_REF_NAME}-unsigned.ipa" Payload
+          set -euo pipefail
+          app="$RUNNER_TEMP/GestaltEdit.xcarchive/Products/Applications/GestaltEdit.app"
+          test -d "$app/Watch"
+
+          mkdir -p "$RUNNER_TEMP/iphone/Payload" \
+            "$RUNNER_TEMP/watch/Payload" "$RUNNER_TEMP/release-assets"
+          cp -R "$app" "$RUNNER_TEMP/iphone/Payload/"
+          cp -R "$app" "$RUNNER_TEMP/watch/Payload/"
+          rm -rf "$RUNNER_TEMP/iphone/Payload/GestaltEdit.app/Watch"
+
+          (cd "$RUNNER_TEMP/iphone" && \
+            zip -qry "$RUNNER_TEMP/release-assets/GestaltEdit.ipa" Payload)
+          (cd "$RUNNER_TEMP/watch" && \
+            zip -qry "$RUNNER_TEMP/release-assets/GestaltEdit-Watch.ipa" Payload)
+
+          unzip -t "$RUNNER_TEMP/release-assets/GestaltEdit.ipa"
+          unzip -t "$RUNNER_TEMP/release-assets/GestaltEdit-Watch.ipa"
+          if unzip -Z1 "$RUNNER_TEMP/release-assets/GestaltEdit.ipa" | \
+            grep -q '^Payload/GestaltEdit.app/Watch/'; then
+            echo "The iPhone-only IPA still contains the Watch app." >&2
+            exit 1
+          fi
+          unzip -Z1 "$RUNNER_TEMP/release-assets/GestaltEdit-Watch.ipa" | \
+            grep -q '^Payload/GestaltEdit.app/Watch/'
+
+          cd "$RUNNER_TEMP/release-assets"
+          shasum -a 256 GestaltEdit.ipa > GestaltEdit.ipa.sha256
+          shasum -a 256 GestaltEdit-Watch.ipa > GestaltEdit-Watch.ipa.sha256
+
+      - name: Upload release assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: GestaltEdit-release-assets
+          path: ${{ runner.temp }}/release-assets/*
+          if-no-files-found: error
+          retention-days: 30
+
+  publish:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download release assets
+        uses: actions/download-artifact@v4
+        with:
+          name: GestaltEdit-release-assets
+          path: ${{ runner.temp }}/release-assets
 
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v3
@@ -48,4 +95,4 @@ jobs:
           name: GestaltEdit ${{ github.ref_name }}
           generate_release_notes: true
           fail_on_unmatched_files: true
-          files: ${{ runner.temp }}/GestaltEdit-${{ github.ref_name }}-unsigned.ipa
+          files: ${{ runner.temp }}/release-assets/*

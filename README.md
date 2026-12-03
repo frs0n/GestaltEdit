@@ -40,7 +40,7 @@ Edit `com.apple.MobileGestalt.plist` on-device. Capability presets, a full field
 
 ## Install
 
-1. Download `GestaltEdit.ipa` from [Releases](https://github.com/frs0n/GestaltEdit/releases/latest).
+1. Download `GestaltEdit.ipa` for iPhone-only use, or `GestaltEdit-Watch.ipa` if you need the Watch helper, from [Releases](https://github.com/frs0n/GestaltEdit/releases/latest).
 2. Install [iLoader](https://iloader.app/), connect your device, and sign in with your Apple ID (used only for local signing).
 3. Import the IPA to sign and install it, then trust the certificate under Settings → General → VPN & Device Management.
 

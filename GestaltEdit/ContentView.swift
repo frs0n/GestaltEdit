@@ -245,6 +245,11 @@ private struct TweakWorkbench: View {
     private var dynamicIslandSection: some View {
         Section("Dynamic Island") {
             tweakRow(.supportsDynamicIsland)
+            if viewModel.isIPadProfile {
+                Text("Experimental on iPad: this changes the Dynamic Island capability flag. iPadOS may still keep iPad-style status indicators; the optional layouts use iPhone geometry and can place system UI incorrectly.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
             if viewModel.selectedTweaks.contains(.supportsDynamicIsland) || viewModel.dynamicIslandSubtype != nil {
                 Picker("Island Layout", selection: $viewModel.dynamicIslandSubtype) {
                     Text("Keep Current Layout").tag(Int?.none)

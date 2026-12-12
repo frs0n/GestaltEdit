@@ -1,5 +1,6 @@
 import Combine
 import Foundation
+import UIKit
 
 @MainActor
 final class GestaltViewModel: ObservableObject {
@@ -98,6 +99,12 @@ final class GestaltViewModel: ObservableObject {
 
     var aiRegionProfile: AIRegionProfile? {
         plist.flatMap(AIRegionProfile.init(plist:))
+    }
+
+    var isIPadProfile: Bool {
+        guard let plist else { return UIDevice.current.userInterfaceIdiom == .pad }
+        return (plist.cacheExtra["0+nc/Udy4WNG8S+Q7a/s1A"] as? String)?.hasPrefix("iPad")
+            ?? (UIDevice.current.userInterfaceIdiom == .pad)
     }
 
     var requiresForcedAIEnable: Bool {

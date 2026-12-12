@@ -1,0 +1,57 @@
+name: Updated 1.0 Review IPA
+
+on:
+  push:
+    branches:
+      - updated/1.0
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: updated-review-ipa-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Build unsigned iOS archive
+        run: |
+          xcodebuild archive \
+            -project GestaltEdit.xcodeproj \
+            -scheme GestaltEdit \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath "$RUNNER_TEMP/GestaltEdit.xcarchive" \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package watch-free iPhone and iPad IPA
+        run: |
+          set -euo pipefail
+          app="$RUNNER_TEMP/GestaltEdit.xcarchive/Products/Applications/GestaltEdit.app"
+          /usr/libexec/PlistBuddy -c 'Print :UIDeviceFamily' "$app/Info.plist" | grep -q '2'
+          mkdir -p "$RUNNER_TEMP/Payload" "$RUNNER_TEMP/ipa-output"
+          cp -R "$app" "$RUNNER_TEMP/Payload/"
+          rm -rf "$RUNNER_TEMP/Payload/GestaltEdit.app/Watch"
+          (cd "$RUNNER_TEMP" && zip -qry "$RUNNER_TEMP/ipa-output/GestaltEdit-2.3.1-Updated-1.0.ipa" Payload)
+          unzip -t "$RUNNER_TEMP/ipa-output/GestaltEdit-2.3.1-Updated-1.0.ipa"
+          if unzip -Z1 "$RUNNER_TEMP/ipa-output/GestaltEdit-2.3.1-Updated-1.0.ipa" | grep -q '^Payload/GestaltEdit.app/Watch/'; then
+            echo "The review IPA must not contain the Watch companion app." >&2
+            exit 1
+          fi
+
+      - name: Upload review IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: GestaltEdit-2.3.1-Updated-1.0
+          path: ${{ runner.temp }}/ipa-output/GestaltEdit-2.3.1-Updated-1.0.ipa
+          if-no-files-found: error
+          retention-days: 7

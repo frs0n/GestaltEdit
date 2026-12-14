@@ -47,18 +47,18 @@ jobs:
           rm -rf "$RUNNER_TEMP/iphone/Payload/GestaltEdit.app/Watch"
 
           (cd "$RUNNER_TEMP/iphone" && \
-            zip -qry "$RUNNER_TEMP/release-assets/GestaltEdit-2.3.1-Updated-1.0-iPhone-only.ipa" Payload)
+            zip -qry "$RUNNER_TEMP/release-assets/GestaltEdit-2.3.2-Updated-1.0-iPhone-only.ipa" Payload)
           (cd "$RUNNER_TEMP/iphone-watch" && \
-            zip -qry "$RUNNER_TEMP/release-assets/GestaltEdit-2.3.1-Updated-1.0-iPhone-Watch.ipa" Payload)
+            zip -qry "$RUNNER_TEMP/release-assets/GestaltEdit-2.3.2-Updated-1.0-iPhone-Watch.ipa" Payload)
 
-          unzip -t "$RUNNER_TEMP/release-assets/GestaltEdit-2.3.1-Updated-1.0-iPhone-only.ipa"
-          unzip -t "$RUNNER_TEMP/release-assets/GestaltEdit-2.3.1-Updated-1.0-iPhone-Watch.ipa"
-          if unzip -Z1 "$RUNNER_TEMP/release-assets/GestaltEdit-2.3.1-Updated-1.0-iPhone-only.ipa" | \
+          unzip -t "$RUNNER_TEMP/release-assets/GestaltEdit-2.3.2-Updated-1.0-iPhone-only.ipa"
+          unzip -t "$RUNNER_TEMP/release-assets/GestaltEdit-2.3.2-Updated-1.0-iPhone-Watch.ipa"
+          if unzip -Z1 "$RUNNER_TEMP/release-assets/GestaltEdit-2.3.2-Updated-1.0-iPhone-only.ipa" | \
             grep -q '^Payload/GestaltEdit.app/Watch/'; then
             echo "The iPhone-only IPA still contains the Watch app." >&2
             exit 1
           fi
-          unzip -Z1 "$RUNNER_TEMP/release-assets/GestaltEdit-2.3.1-Updated-1.0-iPhone-Watch.ipa" | \
+          unzip -Z1 "$RUNNER_TEMP/release-assets/GestaltEdit-2.3.2-Updated-1.0-iPhone-Watch.ipa" | \
             grep -q '^Payload/GestaltEdit.app/Watch/'
 
           cd "$RUNNER_TEMP/release-assets"
@@ -67,7 +67,7 @@ jobs:
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v3
         with:
-          name: GestaltEdit 2.3.1 (Updated 1.0)
+          name: GestaltEdit 2.3.2 (Updated 1.0)
           generate_release_notes: true
           fail_on_unmatched_files: true
           files: ${{ runner.temp }}/release-assets/*

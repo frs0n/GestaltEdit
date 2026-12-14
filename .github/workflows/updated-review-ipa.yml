@@ -43,22 +43,22 @@ jobs:
           cp -R "$app" "$RUNNER_TEMP/iphone/Payload/"
           cp -R "$app" "$RUNNER_TEMP/iphone-watch/Payload/"
           rm -rf "$RUNNER_TEMP/iphone/Payload/GestaltEdit.app/Watch"
-          (cd "$RUNNER_TEMP/iphone" && zip -qry "$RUNNER_TEMP/ipa-output/GestaltEdit-2.3.1-Updated-1.0-iPhone-only.ipa" Payload)
-          (cd "$RUNNER_TEMP/iphone-watch" && zip -qry "$RUNNER_TEMP/ipa-output/GestaltEdit-2.3.1-Updated-1.0-iPhone-Watch.ipa" Payload)
-          unzip -t "$RUNNER_TEMP/ipa-output/GestaltEdit-2.3.1-Updated-1.0-iPhone-only.ipa"
-          unzip -t "$RUNNER_TEMP/ipa-output/GestaltEdit-2.3.1-Updated-1.0-iPhone-Watch.ipa"
-          if unzip -Z1 "$RUNNER_TEMP/ipa-output/GestaltEdit-2.3.1-Updated-1.0-iPhone-only.ipa" | grep -q '^Payload/GestaltEdit.app/Watch/'; then
+          (cd "$RUNNER_TEMP/iphone" && zip -qry "$RUNNER_TEMP/ipa-output/GestaltEdit-2.3.2-Updated-1.0-iPhone-only.ipa" Payload)
+          (cd "$RUNNER_TEMP/iphone-watch" && zip -qry "$RUNNER_TEMP/ipa-output/GestaltEdit-2.3.2-Updated-1.0-iPhone-Watch.ipa" Payload)
+          unzip -t "$RUNNER_TEMP/ipa-output/GestaltEdit-2.3.2-Updated-1.0-iPhone-only.ipa"
+          unzip -t "$RUNNER_TEMP/ipa-output/GestaltEdit-2.3.2-Updated-1.0-iPhone-Watch.ipa"
+          if unzip -Z1 "$RUNNER_TEMP/ipa-output/GestaltEdit-2.3.2-Updated-1.0-iPhone-only.ipa" | grep -q '^Payload/GestaltEdit.app/Watch/'; then
             echo "The iPhone-only IPA still contains the Watch app." >&2
             exit 1
           fi
-          unzip -Z1 "$RUNNER_TEMP/ipa-output/GestaltEdit-2.3.1-Updated-1.0-iPhone-Watch.ipa" | grep -q '^Payload/GestaltEdit.app/Watch/'
+          unzip -Z1 "$RUNNER_TEMP/ipa-output/GestaltEdit-2.3.2-Updated-1.0-iPhone-Watch.ipa" | grep -q '^Payload/GestaltEdit.app/Watch/'
           cd "$RUNNER_TEMP/ipa-output"
           shasum -a 256 ./*.ipa > SHA256SUMS
 
       - name: Upload review IPA
         uses: actions/upload-artifact@v4
         with:
-          name: GestaltEdit-2.3.1-Updated-1.0-review
+          name: GestaltEdit-2.3.2-Updated-1.0-review
           path: ${{ runner.temp }}/ipa-output/*
           if-no-files-found: error
           retention-days: 7

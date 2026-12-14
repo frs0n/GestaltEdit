@@ -33,25 +33,32 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO
 
-      - name: Package watch-free iPhone and iPad IPA
+      - name: Package iPhone + Watch and iPhone-only IPAs
         run: |
           set -euo pipefail
           app="$RUNNER_TEMP/GestaltEdit.xcarchive/Products/Applications/GestaltEdit.app"
           /usr/libexec/PlistBuddy -c 'Print :UIDeviceFamily' "$app/Info.plist" | grep -q '2'
-          mkdir -p "$RUNNER_TEMP/Payload" "$RUNNER_TEMP/ipa-output"
-          cp -R "$app" "$RUNNER_TEMP/Payload/"
-          rm -rf "$RUNNER_TEMP/Payload/GestaltEdit.app/Watch"
-          (cd "$RUNNER_TEMP" && zip -qry "$RUNNER_TEMP/ipa-output/GestaltEdit-2.3.1-Updated-1.0.ipa" Payload)
-          unzip -t "$RUNNER_TEMP/ipa-output/GestaltEdit-2.3.1-Updated-1.0.ipa"
-          if unzip -Z1 "$RUNNER_TEMP/ipa-output/GestaltEdit-2.3.1-Updated-1.0.ipa" | grep -q '^Payload/GestaltEdit.app/Watch/'; then
-            echo "The review IPA must not contain the Watch companion app." >&2
+          test -d "$app/Watch"
+          mkdir -p "$RUNNER_TEMP/iphone/Payload" "$RUNNER_TEMP/iphone-watch/Payload" "$RUNNER_TEMP/ipa-output"
+          cp -R "$app" "$RUNNER_TEMP/iphone/Payload/"
+          cp -R "$app" "$RUNNER_TEMP/iphone-watch/Payload/"
+          rm -rf "$RUNNER_TEMP/iphone/Payload/GestaltEdit.app/Watch"
+          (cd "$RUNNER_TEMP/iphone" && zip -qry "$RUNNER_TEMP/ipa-output/GestaltEdit-2.3.1-Updated-1.0-iPhone-only.ipa" Payload)
+          (cd "$RUNNER_TEMP/iphone-watch" && zip -qry "$RUNNER_TEMP/ipa-output/GestaltEdit-2.3.1-Updated-1.0-iPhone-Watch.ipa" Payload)
+          unzip -t "$RUNNER_TEMP/ipa-output/GestaltEdit-2.3.1-Updated-1.0-iPhone-only.ipa"
+          unzip -t "$RUNNER_TEMP/ipa-output/GestaltEdit-2.3.1-Updated-1.0-iPhone-Watch.ipa"
+          if unzip -Z1 "$RUNNER_TEMP/ipa-output/GestaltEdit-2.3.1-Updated-1.0-iPhone-only.ipa" | grep -q '^Payload/GestaltEdit.app/Watch/'; then
+            echo "The iPhone-only IPA still contains the Watch app." >&2
             exit 1
           fi
+          unzip -Z1 "$RUNNER_TEMP/ipa-output/GestaltEdit-2.3.1-Updated-1.0-iPhone-Watch.ipa" | grep -q '^Payload/GestaltEdit.app/Watch/'
+          cd "$RUNNER_TEMP/ipa-output"
+          shasum -a 256 ./*.ipa > SHA256SUMS
 
       - name: Upload review IPA
         uses: actions/upload-artifact@v4
         with:
-          name: GestaltEdit-2.3.1-Updated-1.0
-          path: ${{ runner.temp }}/ipa-output/GestaltEdit-2.3.1-Updated-1.0.ipa
+          name: GestaltEdit-2.3.1-Updated-1.0-review
+          path: ${{ runner.temp }}/ipa-output/*
           if-no-files-found: error
           retention-days: 7

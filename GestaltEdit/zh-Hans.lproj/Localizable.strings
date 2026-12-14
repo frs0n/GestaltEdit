@@ -155,6 +155,10 @@
 "Failed to open the plist (errno=%d)." = "打开 plist 失败（errno=%d）。";
 "Failed to write the plist (errno=%d)." = "写入 plist 失败（errno=%d）。";
 "Post-write verification failed." = "写入后验证失败。";
+"Failed to write the plist (errno=%d). The original plist was restored." = "写入 plist 失败（errno=%d）。已恢复原始 plist。";
+"Failed to write the plist (errno=%d), and the original plist could not be verified after restoration (errno=%d)." = "写入 plist 失败（errno=%d），且恢复后无法验证原始 plist（errno=%d）。";
+"Post-write verification failed. The original plist was restored." = "写入后验证失败。已恢复原始 plist。";
+"Post-write verification failed and the original plist could not be verified after restoration (errno=%d)." = "写入后验证失败，且恢复后无法验证原始 plist（errno=%d）。";
 
 "worse_query App Group is not configured." = "未配置 worse_query App Group。";
 "worse_query failed (code %lld). Check the App Group signing configuration." = "worse_query 失败（代码 %lld）。请检查 App Group 签名配置。";
@@ -279,6 +283,7 @@
 "About %@" = "关于%@";
 "Camera Control Settings" = "相机控制设置";
 "Enables Dynamic Island. Choose a layout only if its position needs adjusting." = "开启灵动岛。仅在需要调整位置时选择布局。";
+"Experimental on iPad: this changes the Dynamic Island capability flag. iPadOS may still keep iPad-style status indicators; the optional layouts use iPhone geometry and can place system UI incorrectly." = "iPad 实验功能：此选项会更改灵动岛能力标记。iPadOS 仍可能显示 iPad 风格的状态指示；可选布局使用 iPhone 几何尺寸，可能导致系统界面位置异常。";
 "Includes multitasking, Stage Manager and iPad app support. Experimental: may cause instability or boot loops. Do not use with an alphanumeric passcode or turn off Show Dock in Stage Manager." = "一并开启多任务、台前调度与 iPad App 支持。实验功能，可能导致系统不稳定或无限重启。请勿在使用字母数字密码时启用，也不要关闭台前调度中的“显示程序坞”。";
 "Individual iPad Options" = "单独调整 iPad 功能";
 "Audio" = "音频";

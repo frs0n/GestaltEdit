@@ -35,6 +35,7 @@ Edit `com.apple.MobileGestalt.plist` on-device. Capability presets, a full field
 ## Requirements
 
 - iOS / iPadOS 27.0 or later
+- A signed App Group; iOS 27.3+ also requires Siri entitlement or the VoiceShortcuts mach-lookup exception for the Splork parent grant
 - Developer Mode enabled
 - A signing tool such as [iLoader](https://github.com/nab138/iloader)
 
@@ -46,7 +47,7 @@ Edit `com.apple.MobileGestalt.plist` on-device. Capability presets, a full field
 
 ## Apple Watch
 
-watchOS 26 is not supported.
+watchOS 26 is not supported. The Splork 27.3+ access route is unavailable on watchOS because the Photos File Provider dependency is unavailable.
 
 Expand the device connection row at the top of Tools and select the active Apple Watch paired with your iPhone.
 
@@ -55,7 +56,8 @@ For Apple Watch support, we recommend signing with [WatchBridge](https://github.
 ## Credits
 
 - [Nugget](https://github.com/leminlimez/Nugget) — presets and iPadOS support
-- [worse_query](https://github.com/forcequitOS/worse_query) — file access research
+- [splork](https://github.com/huami1314/splork) — MobileGestalt access backend
+- [worse_query](https://github.com/forcequitOS/worse_query) — upstream file access research
 - [neospring](https://github.com/rooootdev/neospring) — respring implementation
 
 ## License

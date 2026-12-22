@@ -35,6 +35,7 @@
 ## 系统要求
 
 - iOS / iPadOS 27.0 或更高版本
+- 签名中包含 App Group；iOS 27.3 及以上的 Splork 前置访问还需要 Siri 权限或 VoiceShortcuts mach-lookup 例外权限
 - 设备已开启开发者模式
 - 一种签名安装方式，例如 [iLoader](https://github.com/nab138/iloader)
 
@@ -46,7 +47,7 @@
 
 ## Apple Watch
 
-暂不支持 watchOS 26。
+暂不支持 watchOS 26。由于缺少 Photos File Provider 依赖，watchOS 无法使用 Splork 的 27.3 及以上访问路径。
 
 在 Tools 顶部展开设备连接栏，选择当前与 iPhone 配对且启用的 Apple Watch。
 
@@ -55,7 +56,8 @@
 ## 致谢
 
 - [Nugget](https://github.com/leminlimez/Nugget) —— 预设与 iPadOS 支持
-- [worse_query](https://github.com/forcequitOS/worse_query) —— 文件访问研究
+- [splork](https://github.com/huami1314/splork) —— MobileGestalt 访问实现
+- [worse_query](https://github.com/forcequitOS/worse_query) —— 上游文件访问研究
 - [neospring](https://github.com/rooootdev/neospring) —— 注销实现
 
 ## 许可证

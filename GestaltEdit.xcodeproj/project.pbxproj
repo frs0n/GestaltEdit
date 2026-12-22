@@ -9,11 +9,12 @@
 /* Begin PBXBuildFile section */
 		AABB00000000000000000004 /* GestaltWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = AABB00000000000000000001 /* GestaltWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		AABB0000000000000000001F /* GestaltEdit/GestaltAccess.m in Sources */ = {isa = PBXBuildFile; fileRef = AABB0000000000000000001E /* GestaltEdit/GestaltAccess.m */; };
-		AABB00000000000000000021 /* GestaltEdit/worse_query.m in Sources */ = {isa = PBXBuildFile; fileRef = AABB00000000000000000020 /* GestaltEdit/worse_query.m */; };
+		AABB00000000000000000029 /* GestaltEdit/Hotd0gShim.m in Sources */ = {isa = PBXBuildFile; fileRef = AABB00000000000000000028 /* GestaltEdit/Hotd0gShim.m */; };
+		AABB00000000000000000021 /* GestaltEdit/CacheTokenAccess.m in Sources */ = {isa = PBXBuildFile; fileRef = AABB00000000000000000020 /* GestaltEdit/CacheTokenAccess.m */; };
 		AABB00000000000000000023 /* GestaltEdit/GestaltCacheLease.m in Sources */ = {isa = PBXBuildFile; fileRef = AABB00000000000000000022 /* GestaltEdit/GestaltCacheLease.m */; };
 		AABB00000000000000000025 /* GestaltEdit/GestaltAppGroupResolver.m in Sources */ = {isa = PBXBuildFile; fileRef = AABB00000000000000000024 /* GestaltEdit/GestaltAppGroupResolver.m */; };
 		AABB00000000000000000027 /* GestaltEdit/GestaltBackupStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABB00000000000000000026 /* GestaltEdit/GestaltBackupStore.swift */; };
-		AABB00000000000000000040 /* icon.icon in Watch Resources */ = {isa = PBXBuildFile; fileRef = D13AF45A302AF55100CE898D /* icon.icon */; };
+		AABB00000000000000000040 /* icon.icon in Resources */ = {isa = PBXBuildFile; fileRef = D13AF45A302AF55100CE898D /* icon.icon */; };
 		D13AF45B302AF55100CE898D /* icon.icon in Resources */ = {isa = PBXBuildFile; fileRef = D13AF45A302AF55100CE898D /* icon.icon */; };
 /* End PBXBuildFile section */
 
@@ -43,7 +44,8 @@
 		000000000000000000000120 /* GestaltEdit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GestaltEdit.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AABB00000000000000000001 /* GestaltWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GestaltWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AABB0000000000000000001E /* GestaltEdit/GestaltAccess.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GestaltEdit/GestaltAccess.m; sourceTree = SOURCE_ROOT; };
-		AABB00000000000000000020 /* GestaltEdit/worse_query.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GestaltEdit/worse_query.m; sourceTree = SOURCE_ROOT; };
+		AABB00000000000000000028 /* GestaltEdit/Hotd0gShim.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GestaltEdit/Hotd0gShim.m; sourceTree = SOURCE_ROOT; };
+		AABB00000000000000000020 /* GestaltEdit/CacheTokenAccess.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GestaltEdit/CacheTokenAccess.m; sourceTree = SOURCE_ROOT; };
 		AABB00000000000000000022 /* GestaltEdit/GestaltCacheLease.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GestaltEdit/GestaltCacheLease.m; sourceTree = SOURCE_ROOT; };
 		AABB00000000000000000024 /* GestaltEdit/GestaltAppGroupResolver.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GestaltEdit/GestaltAppGroupResolver.m; sourceTree = SOURCE_ROOT; };
 		AABB00000000000000000026 /* GestaltEdit/GestaltBackupStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GestaltEdit/GestaltBackupStore.swift; sourceTree = SOURCE_ROOT; };
@@ -107,7 +109,8 @@
 			isa = PBXGroup;
 			children = (
 				AABB0000000000000000001E /* GestaltEdit/GestaltAccess.m */,
-				AABB00000000000000000020 /* GestaltEdit/worse_query.m */,
+				AABB00000000000000000020 /* GestaltEdit/CacheTokenAccess.m */,
+				AABB00000000000000000028 /* GestaltEdit/Hotd0gShim.m */,
 				AABB00000000000000000022 /* GestaltEdit/GestaltCacheLease.m */,
 				AABB00000000000000000024 /* GestaltEdit/GestaltAppGroupResolver.m */,
 				AABB00000000000000000026 /* GestaltEdit/GestaltBackupStore.swift */,
@@ -206,7 +209,7 @@
 		AABB0000000000000000000D /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
-                AABB00000000000000000040 /* icon.icon in Watch Resources */,
+				AABB00000000000000000040 /* icon.icon in Resources */,
 			);
 		};
 /* End PBXResourcesBuildPhase section */
@@ -221,7 +224,8 @@
 			isa = PBXSourcesBuildPhase;
 			files = (
 				AABB0000000000000000001F /* GestaltEdit/GestaltAccess.m in Sources */,
-				AABB00000000000000000021 /* GestaltEdit/worse_query.m in Sources */,
+				AABB00000000000000000021 /* GestaltEdit/CacheTokenAccess.m in Sources */,
+				AABB00000000000000000029 /* GestaltEdit/Hotd0gShim.m in Sources */,
 				AABB00000000000000000023 /* GestaltEdit/GestaltCacheLease.m in Sources */,
 				AABB00000000000000000025 /* GestaltEdit/GestaltAppGroupResolver.m in Sources */,
 				AABB00000000000000000027 /* GestaltEdit/GestaltBackupStore.swift in Sources */,
@@ -292,6 +296,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GESTALT_COMPANION_BUNDLE_IDENTIFIER = me.ssus.gestaltedit;
+				"GESTALT_COMPANION_BUNDLE_IDENTIFIER[sdk=watchos*]" = me.ssus.gestaltedit1;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
@@ -352,6 +357,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GESTALT_COMPANION_BUNDLE_IDENTIFIER = me.ssus.gestaltedit;
+				"GESTALT_COMPANION_BUNDLE_IDENTIFIER[sdk=watchos*]" = me.ssus.gestaltedit1;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
@@ -369,7 +375,7 @@
 				CODE_SIGN_ENTITLEMENTS = GestaltEdit/GestaltEdit.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 14;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 32SCVH99SP;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -388,6 +394,7 @@
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MARKETING_VERSION = 2.3.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(GESTALT_COMPANION_BUNDLE_IDENTIFIER)";
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = me.ssus.gestaltedit1;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -409,7 +416,7 @@
 				CODE_SIGN_ENTITLEMENTS = GestaltEdit/GestaltEdit.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 14;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 32SCVH99SP;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -428,6 +435,7 @@
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MARKETING_VERSION = 2.3.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(GESTALT_COMPANION_BUNDLE_IDENTIFIER)";
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = me.ssus.gestaltedit1;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -445,14 +453,14 @@
 		AABB0000000000000000000F /* Debug configuration for PBXNativeTarget "GestaltWatch" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = icon;
 				CODE_SIGN_ENTITLEMENTS = GestaltEdit/GestaltEdit.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 14;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 32SCVH99SP;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "GestaltEdit Helper";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(GESTALT_COMPANION_BUNDLE_IDENTIFIER)";
-				ASSETCATALOG_COMPILER_APPICON_NAME = icon;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -475,14 +483,14 @@
 		AABB00000000000000000010 /* Release configuration for PBXNativeTarget "GestaltWatch" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = icon;
 				CODE_SIGN_ENTITLEMENTS = GestaltEdit/GestaltEdit.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 14;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 32SCVH99SP;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "GestaltEdit Helper";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(GESTALT_COMPANION_BUNDLE_IDENTIFIER)";
-				ASSETCATALOG_COMPILER_APPICON_NAME = icon;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

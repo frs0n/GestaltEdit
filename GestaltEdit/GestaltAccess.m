@@ -2,11 +2,10 @@
 //  GestaltAccess.m
 //  GestaltEdit
 //
-//  Access via the forcequitOS/worse_query App Group symlink PoC.
+//  Access via the Splork MobileGestalt cache backend.
 
 #import "GestaltAccess.h"
-#import "worse_query.h"
-#import "GestaltAppGroupResolver.h"
+#import "CacheTokenAccess.h"
 
 #import <errno.h>
 #import <fcntl.h>
@@ -17,10 +16,6 @@ static NSString * const kGestaltPlistFileName = @"com.apple.MobileGestalt.plist"
 static NSString * const kMobileGestaltCacheDirectory =
     @"/private/var/containers/Shared/SystemGroup/"
      "systemgroup.com.apple.mobilegestaltcache/Library/Caches";
-static NSString * const kWorseQueryMobileGestaltCacheDirectory =
-    @"/var/containers/Shared/SystemGroup/"
-     "systemgroup.com.apple.mobilegestaltcache/Library/Caches";
-
 static NSError *GestaltError(NSInteger code, NSString *message)
 {
     return [NSError errorWithDomain:@"com.gestaltedit.access"
@@ -35,23 +30,6 @@ static BOOL GestaltCanOpenReadWrite(NSString *path)
     if (fd < 0) return NO;
     close(fd);
     return YES;
-}
-
-static NSString *GestaltAccessFailureReason(int64_t code)
-{
-    switch (code) {
-        case -1: return NSLocalizedString(@"The signed App Group container is unavailable.", nil);
-        case -2: return NSLocalizedString(@"Required system access APIs are unavailable.", nil);
-        case -3: return NSLocalizedString(@"The system access query could not be created.", nil);
-        case -4: return NSLocalizedString(@"The App Group cache could not be prepared.", nil);
-        case -5: return NSLocalizedString(@"The system rejected the container query.", nil);
-        case -6: return NSLocalizedString(@"The system did not issue an access token.", nil);
-        case -7: return NSLocalizedString(@"The access token could not be activated.", nil);
-        case -8: return NSLocalizedString(@"The App Group cache could not be restored. Its original contents have been preserved.", nil);
-        case -9: return NSLocalizedString(@"The access token did not allow reading and writing MobileGestalt.", nil);
-        case -255: return NSLocalizedString(@"The MobileGestalt cache directory is unavailable.", nil);
-        default: return NSLocalizedString(@"System access failed.", nil);
-    }
 }
 
 static BOOL GestaltWriteAll(int fd, NSData *data)
@@ -109,54 +87,30 @@ static BOOL GestaltWriteAll(int fd, NSData *data)
             return YES;
         }
 
-        if (_hasSandboxHandle) worse_query_release(_sandboxHandle);
+        if (_hasSandboxHandle) splork_release(_sandboxHandle);
         _hasSandboxHandle = NO;
         self.isConnected = NO;
         self.plistPath = nil;
 
-        NSString *target = kWorseQueryMobileGestaltCacheDirectory;
-        NSString *plist = [kMobileGestaltCacheDirectory
-            stringByAppendingPathComponent:kGestaltPlistFileName];
-        NSArray<NSString *> *groups = [GestaltAppGroupResolver usableAppGroups];
-        if (groups.count == 0) {
-            if (error) *error = GestaltError(1, NSLocalizedString(@"No usable App Group was found in the app signature. Sign with a provisioning profile that includes an App Group.", nil));
+        NSString *plist = [kMobileGestaltCacheDirectory stringByAppendingPathComponent:kGestaltPlistFileName];
+        NSString *message = nil;
+        int64_t handle = splork_acquire(&message);
+        if (handle < 0) {
+            if (error) *error = GestaltError(2, message.length ? message : @"Splork could not acquire MobileGestalt access.");
             return NO;
         }
-
-        NSMutableArray<NSString *> *attempts = [NSMutableArray array];
-        for (NSUInteger index = 0; index < groups.count; ++index) {
-            for (NSUInteger variant = 0; variant < 2; ++variant) {
-                errno = 0;
-                int64_t handle = worse_query(target, groups[index], variant != 0, false);
-                int savedErrno = errno;
-                if (handle >= 0) {
-                    if (GestaltCanOpenReadWrite(plist)) {
-                        _sandboxHandle = handle;
-                        _hasSandboxHandle = YES;
-                        self.isConnected = YES;
-                        self.plistPath = plist;
-                        if (error) *error = nil;
-                        return YES;
-                    }
-                    savedErrno = errno;
-                    worse_query_release(handle);
-                    handle = -9;
-                }
-                NSString *reason = GestaltAccessFailureReason(handle);
-                [attempts addObject:[NSString stringWithFormat:@"%lu/%lu: %@ (code=%lld, errno=%d)",
-                    (unsigned long)(index + 1), (unsigned long)(variant + 1), reason,
-                    (long long)handle, savedErrno]];
-                // These failures cannot be repaired by changing query flags.
-                if (handle == -1 || handle == -4) break;
-                // Stop if cleanup failed; do not touch the preserved cache again.
-                if (handle == -8 || handle == -2 || handle == -3 || handle == -255) {
-                    if (error) *error = GestaltError(2, [attempts componentsJoinedByString:@"\n"]);
-                    return NO;
-                }
-            }
+        if (!GestaltCanOpenReadWrite(plist)) {
+            int savedErrno = errno;
+            splork_release(handle);
+            if (error) *error = GestaltError(2, [NSString stringWithFormat:@"MobileGestalt is not writable (errno=%d).", savedErrno]);
+            return NO;
         }
-        if (error) *error = GestaltError(2, [attempts componentsJoinedByString:@"\n"]);
-        return NO;
+        _sandboxHandle = handle;
+        _hasSandboxHandle = YES;
+        self.isConnected = YES;
+        self.plistPath = plist;
+        if (error) *error = nil;
+        return YES;
     }
 }
 

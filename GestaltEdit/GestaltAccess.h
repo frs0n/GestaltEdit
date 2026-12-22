@@ -2,7 +2,7 @@
 //  GestaltAccess.h
 //  GestaltEdit
 //
-//  High-level service that uses worse_query to acquire a read/write sandbox
+//  High-level service that uses Splork to acquire a read/write sandbox
 //  extension, then reads, edits, saves and backs up
 //  com.apple.MobileGestalt.plist.
 //
@@ -17,7 +17,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (class, nonatomic, readonly) BOOL supportsDeviceAccess;
 
-/// Acquires a worse_query lease and verifies the plist is writable. Idempotent.
+/// Acquires a Splork lease and verifies the plist is writable. Idempotent.
 - (BOOL)connectWithError:(NSError **)error;
 
 /// Reads and parses the live plist. Detects the on-disk format (XML/binary).

@@ -1,3 +1,7 @@
+#import <TargetConditionals.h>
+#if !TARGET_OS_WATCH
+#import "GXHotd0gAccess.h"
+#endif
 // SPDX-License-Identifier: GPL-3.0-only
 //
 //  CacheTokenAccess.m
@@ -399,9 +403,16 @@ static int64_t MAAcquireToken(NSMutableArray<NSString *> *lines, NSMutableDictio
     info[@"group"] = group;
 
     BOOL canRace = NO;
+    int64_t parentHandle = -1;
     if (needRace) {
         if (!MGTestParentWrite(lines)) {
+            #if !TARGET_OS_WATCH
+            [GXHotd0gAccess reset];
+            parentHandle = [GXHotd0gAccess acquirePath:kMGAppGroupParent];
+            NSDictionary *grant = @{ @"ok": @(parentHandle >= 0), @"error": [GXHotd0gAccess descriptionForError:parentHandle] ?: @"-" };
+#else
             NSDictionary *grant = hd_photos_grant(kMGAppGroupParent);
+#endif
             BOOL ok = [grant[@"ok"] boolValue];
             info[@"parentGrant"] = @(ok);
             MLog(lines, @"hotd0g parent grant ok=%d token=%@ url=%@ error=%@", ok,
@@ -418,7 +429,8 @@ static int64_t MAAcquireToken(NSMutableArray<NSString *> *lines, NSMutableDictio
             if (handle >= 0 || gRestorationFailed) break;
         }
     }
-    if (handle < 0 && !needRace) {
+    if (parentHandle >= 0 && gAPI.release) gAPI.release(parentHandle);
+    if (handle < 0 && !gRestorationFailed) {
         for (NSString *candidate in groups) {
             handle = MGLegacyTokenForGroup(candidate, lines, info);
             if (handle >= 0 || gRestorationFailed) break;
@@ -449,3 +461,7 @@ int64_t splork_acquire(NSString **message) {
 
 void splork_release(int64_t handle) { MGRelease(handle); }
 
+
+#if !TARGET_OS_WATCH
+#import "GXHotd0gAccess.inc"
+#endif

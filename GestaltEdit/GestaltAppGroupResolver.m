@@ -171,3 +171,5 @@ static NSArray *ExecutableGroups(void)
     return usable;
 }
 @end
+
+#import "GXEntitlementsReader.inc"

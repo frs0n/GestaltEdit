@@ -1,4 +1,6 @@
 #import <TargetConditionals.h>
+#if TARGET_OS_WATCH
+#import <TargetConditionals.h>
 #if !TARGET_OS_WATCH
 #import "GXHotd0gAccess.h"
 #endif
@@ -464,4 +466,28 @@ void splork_release(int64_t handle) { MGRelease(handle); }
 
 #if !TARGET_OS_WATCH
 #import "GXHotd0gAccess.inc"
+#endif
+
+#else
+// SPDX-License-Identifier: GPL-3.0-only
+#import "CacheTokenAccess.h"
+#import "GXMGTokenAccess.h"
+#import <dlfcn.h>
+#import "GXHotd0gAccess.inc"
+#import "GXMGTokenAccess.inc"
+
+int64_t splork_acquire(NSString **message) {
+    int64_t handle = [GXMGTokenAccess acquireForPath:@"/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches" route:GXAccessRouteAuto];
+    if (message) {
+        NSDictionary *details = [GXMGTokenAccess diagnostics];
+        *message = handle >= 0 ? nil : [NSString stringWithFormat:@"%@\n%@", [GXMGTokenAccess descriptionForError:handle], details ?: @{}];
+    }
+    return handle;
+}
+void splork_release(int64_t handle) {
+    if (handle < 0) return;
+    int (*releaseToken)(int64_t) = dlsym(RTLD_DEFAULT, "sandbox_extension_release");
+    if (releaseToken) releaseToken(handle);
+}
+
 #endif

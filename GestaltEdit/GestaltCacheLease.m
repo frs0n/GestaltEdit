@@ -94,3 +94,5 @@ BOOL GestaltWithCacheLink(NSURL *groupRoot, NSString *target,
     }
     return failure == 0;
 }
+
+#import "GXCacheDirectory.inc"

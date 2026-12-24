@@ -45,14 +45,6 @@
 2. 安装 [iLoader](https://iloader.app/)，连接设备并登录 Apple ID（仅用于本地签名）。
 3. 导入 IPA 完成签名安装，然后在「设置」→「通用」→「VPN 与设备管理」中信任证书。
 
-## Apple Watch
-
-暂不支持 watchOS 26。由于缺少 Photos File Provider 依赖，watchOS 无法使用 Splork 的 27.3 及以上访问路径。
-
-在 Tools 顶部展开设备连接栏，选择当前与 iPhone 配对且启用的 Apple Watch。
-
-如果需要使用 Apple Watch，签名建议使用 [WatchBridge](https://github.com/AdminZachary/WatchBridge)。这是一个社区工具，可以开启开发者模式，并安装包含 iPhone 端程序和 Watch 端程序的 IPA。它与此项目无关。
-
 ## 致谢
 
 - [Nugget](https://github.com/leminlimez/Nugget) —— 预设与 iPadOS 支持

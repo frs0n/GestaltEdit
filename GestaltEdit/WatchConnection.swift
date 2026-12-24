@@ -18,10 +18,6 @@ final class WatchConnection: NSObject, ObservableObject, WCSessionDelegate {
 
     override init() {
         super.init()
-        if WCSession.isSupported() {
-            session.delegate = self
-            session.activate()
-        }
     }
 
     func refresh() {

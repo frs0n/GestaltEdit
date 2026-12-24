@@ -45,14 +45,6 @@ Edit `com.apple.MobileGestalt.plist` on-device. Capability presets, a full field
 2. Install [iLoader](https://iloader.app/), connect your device, and sign in with your Apple ID (used only for local signing).
 3. Import the IPA to sign and install it, then trust the certificate under Settings → General → VPN & Device Management.
 
-## Apple Watch
-
-watchOS 26 is not supported. The Splork 27.3+ access route is unavailable on watchOS because the Photos File Provider dependency is unavailable.
-
-Expand the device connection row at the top of Tools and select the active Apple Watch paired with your iPhone.
-
-For Apple Watch support, we recommend signing with [WatchBridge](https://github.com/AdminZachary/WatchBridge). This community tool can enable Developer Mode and install an IPA containing both the iPhone app and the Watch app. It is not affiliated with this project.
-
 ## Credits
 
 - [Nugget](https://github.com/leminlimez/Nugget) — presets and iPadOS support

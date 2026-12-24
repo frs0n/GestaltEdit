@@ -40,7 +40,7 @@ final class GestaltViewModel: ObservableObject {
     }
 
     func selectDevice(_ device: Device) {
-        guard !isBusy, device != selectedDevice else { return }
+        guard device == .iPhone, !isBusy, device != selectedDevice else { return }
         selectedDevice = device
         plist = nil
         isDirty = false

@@ -50,7 +50,7 @@ private struct TweakWorkbench: View {
         NavigationStack {
             List {
                 Section {
-                    DeviceSelector(watch: viewModel.watch)
+                    DeviceSelector()
                     if viewModel.plist == nil { deviceStatus }
                 }
 
